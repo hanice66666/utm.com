@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UTM Dining Flow</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f7f9fc;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #003366;
+      color: white;
+      padding: 20px 40px;
+    }
+
+    header h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 16px;
+      opacity: 0.95;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #eaf2ff, #f7f9fc);
+      padding: 50px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .hero-text h2 {
+      font-size: 38px;
+      margin-bottom: 15px;
+      color: #003366;
+    }
+
+    .hero-text p {
+      max-width: 650px;
+      font-size: 17px;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-tags span {
+      background: white;
+      border: 1px solid #cfd8e3;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    .hero-box {
+      width: 300px;
+      background: white;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .hero-box h3 {
+      margin-bottom: 15px;
+      color: #003366;
+      font-size: 22px;
+    }
+
+    .hero-box ul {
+      list-style: none;
+    }
+
+    .hero-box li {
+      margin-bottom: 12px;
+      font-size: 15px;
+      color: #333;
+    }
+
+    .section {
+      padding: 40px;
+    }
+
+    .section h2 {
+      font-size: 28px;
+      color: #003366;
+      margin-bottom: 20px;
+    }
+
+    .filters {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .filter-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .filter-group select,
+    .filter-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c7cfdb;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .peak-alerts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .alert-card {
+      background: #fff8e6;
+      border-left: 6px solid #ffb400;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    }
+
+    .alert-card h4 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #8a5a00;
+    }
+
+    .alert-card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .building-section {
+      margin-top: 35px;
+    }
+
+    .building-title {
+      font-size: 24px;
+      color: #003366;
+      margin-bottom: 18px;
+      border-left: 6px solid #003366;
+      padding-left: 12px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .restaurant-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.07);
+      transition: transform 0.2s ease;
+    }
+
+    .restaurant-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .restaurant-card h3 {
+      color: #003366;
+      margin-bottom: 8px;
+      font-size: 22px;
+    }
+
+    .restaurant-card .type {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 14px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .busy-high {
+      background: #ffe0e0;
+      color: #b30000;
+    }
+
+    .busy-medium {
+      background: #fff1cc;
+      color: #9a6a00;
+    }
+
+    .busy-low {
+      background: #dff5e3;
+      color: #1d7a32;
+    }
+
+    .info-list {
+      list-style: none;
+      margin-bottom: 14px;
+    }
+
+    .info-list li {
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 20px;
+      background: #edf3ff;
+      color: #003366;
+      border: 1px solid #c6d8ff;
+    }
+
+    .critical-box {
+      background: #0f2747;
+      color: white;
+      border-radius: 16px;
+      padding: 30px;
+      margin-top: 40px;
+    }
+
+    .critical-box h2 {
+      color: white;
+      margin-bottom: 14px;
+    }
+
+    .critical-box p {
+      font-size: 15px;
+      max-width: 900px;
+      color: #e6eef8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 35px 20px;
+      }
+
+      .section {
+        padding: 25px 20px;
+      }
+
+      header {
+        padding: 20px;
+      }
+
+      .hero-text h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>UTM Dining Flow</h1>
+    <p>A webpage concept design for checking queue lengths and crowd levels at UTM restaurants online.</p>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Find where to eat without guessing.</h2>
+      <p>
+        UTM Dining Flow helps students quickly see which food spots are crowded,
+        how long the wait is, where seats are available, which stores are closing soon.
+      </p>
+      <div class="hero-tags">
+        <span>Wait Time</span>
+        <span>Crowd Level</span>
+        <span>Available Seats</span>
+        <span>Closing Soon</span>
+       
+      </div>
+    </div>
+
+    <div class="hero-box">
+      <h3>Today at a glance</h3>
+      <ul>
+        <li><strong>Most crowded:</strong> DV Tim Hortons</li>
+        <li><strong>Fastest option:</strong> MN Starbucks</li>
+        <li><strong>Quiet eating spot:</strong> CC Starbucks</li>
+   
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Choose your dining preferences</h2>
+    <div class="filters">
+      <div class="filter-group">
+        <label>What do you want to eat?</label>
+        <select>
+          <option>Any food</option>
+          <option>Sandwich</option>
+          <option>Sushi</option>
+          <option>Ramen</option>
+          <option>Coffee</option>
+          <option>Pizza</option>
+          <option>Pasta</option>
+          <option>Thai express </option>
+          <option>Burger</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>When do you want to eat?</label>
+        <select>
+          <option>Now</option>
+          <option>Within 30 minutes</option>
+          <option>Lunch time</option>
+          <option>Afternoon</option>
+          <option>Dinner time</option>
+          <option>Before closing</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Near which building?</label>
+        <select>
+          <option>Any building</option>
+          <option>IB</option>
+          <option>CC</option>
+          <option>MN</option>
+          <option>DV</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Do you want quiet or social dining?</label>
+        <select>
+          <option>No preference</option>
+          <option>Quiet / eating alone</option>
+          <option>Social / group-friendly</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Are you willing to wait a long time?</label>
+        <select>
+          <option>No</option>
+          <option>Up to 10 minutes</option>
+          <option>Up to 20 minutes</option>
+          <option>Yes</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Preferred crowd level</label>
+        <select>
+          <option>Any</option>
+          <option>Low crowd</option>
+          <option>Medium crowd</option>
+          <option>High crowd</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Peak alerts</h2>
+    <div class="peak-alerts">
+      <div class="alert-card">
+        <h4>12:00 PM - 1:30 PM</h4>
+        <p>Lunch rush across campus. IB and DV are usually the busiest during this time.</p>
+      </div>
+      <div class="alert-card">
+        <h4>Before 5:00 PM</h4>
+        <p>CC Starbucks and MN Starbucks get more crowded between late afternoon classes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Live restaurant status</h2>
+
+    <div class="building-section">
+      <div class="building-title">IB Building</div>
+      <div class="card-grid">
+        <div class="restaurant-card">
+          <h3>Subway</h3>
+          <div class="type">Sandwich / Quick Meal</div>
+          <div class="status busy-medium">Moderately Busy</div>
+          <ul class="info-list">
+            <li><strong>Wait time:</strong> 10 minutes</li>
+            <li><strong>Seats:</strong> Limited</li>
+            <li><strong>Closes at:</strong> 7:30 PM</li>
+            <li><strong>Closing soon:</strong> No</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Fresh sandwiches</span>
+            <span class="tag">Quick lunch</span>
+          </div>
+        </div>
+
+        <div class="restaurant-card">
+          <h3>Sushi</h3>
+          <div class="type">Japanese / Ready-to-go</div>
+          <div class="status busy-low">Low Crowd</div>
+          <ul class="info-list">
+            <li><strong>Wait time:</strong> 5 minutes</li>
+            <li><strong>Seats:</strong> Some seats available</li>
+            <li><strong>Closes at:</strong> 6:30 PM</li>
+            <li><strong>Closing soon:</strong> Yes</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Possible leftovers later</span>
+            <span class="tag">Discount chance</span>
+          </div>
+        </div>
+
+        <div class="restaurant-card">
+          <h3>Ramen</h3>
+          <div class="type">Hot Meal / Order Queue</div>
+          <div class="status busy-high">Very Busy</div>
+          <ul class="info-list">
+            <li><strong>Wait time:</strong> 18 minutes</li>
+            <li><strong>Seats:</strong> Nearly full</li>
+            <li><strong>Closes at:</strong> 8:00 PM</li>
+            <li><strong>Closing soon:</strong> No</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Popular lunch spot</span>
+            <span class="tag">Long line</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="building-section">
+      <div class="building-title">CC Building</div>
+      <div class="card-grid">
+        <div class="restaurant-card">
+          <h3>Starbucks</h3>
+          <div class="type">Coffee / Snacks</div>
+          <div class="status busy-medium">Moderately Busy</div>
+          <ul class="info-list">
+            <li><strong>Wait time:</strong> 8 minutes</li>
+            <li><strong>Seats:</strong> Good for quiet eating</li>
+            <li><strong>Closes at:</strong> 6:00 PM</li>
+            <li><strong>Closing soon:</strong> Yes</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Quiet</span>
+            <span class="tag">Coffee break</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="building-section">
+      <div class="building-title">MN Building</div>
+      <div class="card-grid">
+        <div class="restaurant-card">
+          <h3>Starbucks</h3>
+          <div class="type">Coffee / Snacks</div>
+          <div class="status busy-low">Low Crowd</div>
+          <ul class="info-list">
+            <li><strong>Wait time:</strong> 4 minutes</li>
+            <li><strong>Seats:</strong> Available</li>
+            <li><strong>Closes at:</strong> 5:30 PM</li>
+            <li><strong>Closing soon:</strong> Yes</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Fast option</span>
+            <span class="tag">Less crowded</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="building-section">
+      <div class="building-title">DV Building</div>
+      <div class="card-grid">
+        <div class="restaurant-card">
+          <h3>Tim Hortons</h3>
+          <div class="type">Coffee / Breakfast / Snacks</div>
+          <div class="status busy-high">Very Busy</div>
+          <ul class="info-list">
+            <li><strong>Wait time:</strong> 20 minutes</li>
+            <li><strong>Seats:</strong> Full</li>
+            <li><strong>Closes at:</strong> 8:30 PM</li>
+            <li><strong>Closing soon:</strong> No</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Social</span>
+            <span class="tag">High demand</span>
+          </div>
+        </div>
+
+        <div class="restaurant-card">
+          <h3>Pizza</h3>
+          <div class="type">Hot food / Quick meal</div>
+          <div class="status busy-medium">Moderately Busy</div>
+          <ul class="info-list">
+            <li><strong>Wait time:</strong> 9 minutes</li>
+            <li><strong>Seats:</strong> Limited</li>
+            <li><strong>Closes at:</strong> 7:00 PM</li>
+            <li><strong>Closing soon:</strong> Yes</li>
+          </ul>
+        
+        </div>
+
+        <div class="restaurant-card">
+          <h3>Harvey’s</h3>
+          <div class="type">Burger / Combo Meals</div>
+          <div class="status busy-medium">Moderately Busy</div>
+          <ul class="info-list">
+            <li><strong>Wait time:</strong> 11 minutes</li>
+            <li><strong>Seats:</strong> Some seats available</li>
+            <li><strong>Closes at:</strong> 8:00 PM</li>
+            <li><strong>Closing soon:</strong> No</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Combo deals</span>
+            <span class="tag">Group-friendly</span>
+          </div>
+        </div>
+
+        <div class="restaurant-card">
+          <h3>Pasta</h3>
+          <div class="type">Italian Food</div>
+          <div class="status busy-low">Low Crowd</div>
+          <ul class="info-list">
+            <li><strong>Wait time:</strong> 6 minutes</li>
+            <li><strong>Seats:</strong> Available</li>
+            <li><strong>Closes at:</strong> 6:45 PM</li>
+            <li><strong>Closing soon:</strong> Yes</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Quiet option</span>
+          </div>
+        </div>
+
+        <div class="restaurant-card">
+          <h3>Thai express </h3>
+          <div class="type">Asian Cuisine / Hot meals</div>
+          <div class="status busy-high">Very Busy</div>
+          <ul class="info-list">
+            <li><strong>Wait time:</strong> 16 minutes</li>
+            <li><strong>Seats:</strong> Nearly full</li>
+            <li><strong>Closes at:</strong> 7:30 PM</li>
+            <li><strong>Closing soon:</strong> No</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Popular hot meals</span>
+            <span class="tag">Lunch rush favorite</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="critical-box">
+      <h2>Important Notes</h2>
+      <p>
+        Click to log in to view the specific status 
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    UTM Dining Flow Concept Page
+  </footer>
+
+</body>
+</html>
